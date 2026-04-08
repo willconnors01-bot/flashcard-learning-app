@@ -79,7 +79,7 @@ Frontend → API (Express) → MongoDB → API → Frontend
 
 ---
 
-## 🚀 How to Run the Application
+## How to Run the Application
 
 ### 1. Install dependencies
 
