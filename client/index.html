@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecallFlow Flashcards</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>RecallFlow</h1>
+        <p>Create, study, filter, and manage your flashcards in one place.</p>
+      </div>
+      <button id="reset-session-btn" class="secondary-btn">Reset Study Session</button>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Total Cards</span>
+        <strong id="total-count">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Remaining</span>
+        <strong id="remaining-count">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Studied</span>
+        <strong id="studied-count">0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 id="form-title">Add Flashcard</h2>
+      </div>
+
+      <form id="flashcard-form">
+        <input type="hidden" id="card-id" />
+
+        <label for="question">Question</label>
+        <input type="text" id="question" placeholder="Enter a question" required />
+
+        <label for="answer">Answer</label>
+        <textarea id="answer" placeholder="Enter the answer" required></textarea>
+
+        <label for="deck">Deck / Topic</label>
+        <input type="text" id="deck" placeholder="e.g. Maths, Biology, History" required />
+
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="Easy">Easy</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Save Flashcard</button>
+          <button type="button" id="cancel-edit-btn" class="secondary-btn hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Study Controls</h2>
+      </div>
+
+      <div class="controls-grid">
+        <div>
+          <label for="search-input">Search</label>
+          <input type="text" id="search-input" placeholder="Search by question, answer, or deck" />
+        </div>
+
+        <div>
+          <label for="deck-filter">Filter by Deck</label>
+          <select id="deck-filter">
+            <option value="All">All</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="difficulty-filter">Filter by Difficulty</label>
+          <select id="difficulty-filter">
+            <option value="All">All</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="checkbox-wrap">
+          <label>
+            <input type="checkbox" id="show-studied-toggle" />
+            Show studied cards
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Flashcards</h2>
+      </div>
+      <div id="flashcards-container" class="flashcards-grid"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
